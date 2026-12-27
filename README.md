@@ -1,6 +1,8 @@
 # BNSDOT
 Making various kinds of blue noise with semi discrete optimal transport.
 
+## Blue Noise In Square
+
 made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_square.py](uniform_square.py)
 
 |   | Points | Tiled | Tiled With Border |
@@ -8,15 +10,19 @@ made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_squa
 | Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
 | Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
 
+## Blue Noise In Disk
+
 Made with [uniform_disk.py](uniform_disk.py), [uniform_disk_rejection.py](uniform_disk_rejection.py) and [image.py](image.py)
-|   | Points | Remapped Linear Radius |
+|   | Uniform | Linear Radius |
 | :--- | :--- | :--- |
-| Uniform Disk (1024) | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
-| Uniform Disk Rejection (1024) | ![](out/uniform_disk_rejection_1024.png) | ![](out/uniform_disk_rejection_remapped_1024.png) |
+| Uniform Disk (1024)<br>linear was warped | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
+| Uniform Disk Rejection (1024)<br>linear was warped | ![](out/uniform_disk_rejection_1024.png) | ![](out/uniform_disk_rejection_remapped_1024.png) |
 | Disk Image (1024) | ![](out/image_disk_1024.png) | ![](out/image_linear_radius_disk_1024.png) |
-| Uniform Disk (11) | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
-| Uniform Disk Rejection (11) | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
+| Uniform Disk (11)<br>linear was warped | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
+| Uniform Disk Rejection (11)<br>linear was warped | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
 | Disk Image (1024) | ![](out/image_disk_11.png) | ![](out/image_linear_radius_disk_11.png) |
+
+## Blue Noise Stippling
 
 Made with [image.py](image.py)
 |   | Source | 64K Points | 16K Points | 4K Points |
@@ -27,7 +33,6 @@ Made with [image.py](image.py)
 
 
 TODO:
-* could try warping the disk points made from the image
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * put results here in the md file
