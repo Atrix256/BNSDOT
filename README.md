@@ -35,13 +35,8 @@ Made with [image.py](image.py)
 TODO:
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
-* put results here in the md file
-* make an image showing the proper density of the SAO spiral point set
- * still want to solve that if we can.
- * warping looks real bad (uniform_disk.py has it)
- * maybe try making a circle image that has the right density?
 * also want to try toroidal progressive point set for taa
-* rename repo to something like "BNSDOT"
+
 
 Blog notes:
 * go in readme.md order for showing how to do it and results
