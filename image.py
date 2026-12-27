@@ -11,7 +11,7 @@ start_time = time.perf_counter()
 os.makedirs("out", exist_ok=True)
 
 if len(sys.argv) < 5:
-    print("Usage: python image.py <filename> <num_points> <out_img_width> <out_img_height> [seed]")
+    print("Usage: python image.py <filename> <num_points> <out_img_width> <out_img_height> [seed] [background_disk]")
     sys.exit(1)
 
 density_file = sys.argv[1]  # Image file to use for density
@@ -19,6 +19,7 @@ num_points = int(sys.argv[2])
 img_sizeX = int(sys.argv[3])
 img_sizeY = int(sys.argv[4])
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+background_disk = sys.argv[6].lower() == "true" if len(sys.argv) > 6 else False
 
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
 density_floor = 1e-5   # minimum density
@@ -60,6 +61,21 @@ sigma = 0.7                        # blob size, in pixels
 radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
 
 img = np.ones((img_sizeY, img_sizeX))  # 1 = white, 0 = black
+
+def make_background(img_size, grey=0.85):
+    # pixel center offsets from the image center, in pixels
+    c = np.arange(img_size) + 0.5 - img_size / 2
+    dist = np.hypot(c[None, :], c[:, None])
+
+    # radius 0.5 in [0,1] space is img_size/2 pixels
+    # coverage ramps over 1 pixel at the edge, for antialiasing
+    coverage = np.clip(img_size / 2 - dist + 0.5, 0.0, 1.0)
+
+    # blend from white (1) to grey
+    return 1.0 - coverage * (1.0 - grey)
+
+if background_disk:
+    img = make_background(min(img_sizeX, img_sizeY))
 
 for u, v in p:
     # Fractional position in pixel units. Flips Y so 0 is bottom
