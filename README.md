@@ -36,7 +36,9 @@ TODO:
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * also want to try toroidal progressive point set for taa
-
+* maybe want 12 points generated, since the center point being (0,0) isn't needed for AO?
+ * this didn't work out well. there was no more sample in the middle.
+ * maybe put a point in the center that's immovable, and solve for 11 more.
 
 Blog notes:
 * go in readme.md order for showing how to do it and results
