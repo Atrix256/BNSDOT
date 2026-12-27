@@ -1,4 +1,4 @@
-# ProgressiveBNOT
+# BNSDOT
 Making various kinds of blue noise with semi discrete optimal transport.
 
 made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_square.py](uniform_square.py)
