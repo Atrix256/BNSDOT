@@ -8,13 +8,15 @@ made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_squa
 | Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
 | Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
 
-Made with [uniform_disk.py](uniform_disk.py) and [uniform_disk_rejection.py](uniform_disk_rejection.py)
+Made with [uniform_disk.py](uniform_disk.py), [uniform_disk_rejection.py](uniform_disk_rejection.py) and [image.py](image.py)
 |   | Points | Remapped Linear Radius |
 | :--- | :--- | :--- |
 | Uniform Disk (1024) | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
 | Uniform Disk Rejection (1024) | ![](out/uniform_disk_rejection_1024.png) | ![](out/uniform_disk_rejection_remapped_1024.png) |
+| Disk Image (1024) | ![](out/image_disk_1024.png) | ![](out/image_linear_radius_disk_1024.png) |
 | Uniform Disk (11) | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
 | Uniform Disk Rejection (11) | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
+| Disk Image (1024) | ![](out/image_disk_11.png) | ![](out/image_linear_radius_disk_11.png) |
 
 Made with [image.py](image.py)
 |   | Source | 64K Points | 16K Points | 4K Points |
@@ -25,7 +27,7 @@ Made with [image.py](image.py)
 
 
 TODO:
-* make an image of disk with linear radius and try making points from that
+* could try warping the disk points made from the image
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * put results here in the md file
@@ -33,8 +35,8 @@ TODO:
  * still want to solve that if we can.
  * warping looks real bad (uniform_disk.py has it)
  * maybe try making a circle image that has the right density?
- * could also pick a point at random within a "blue noise point in square" set and get the N closest points for desired N. That will give you N blue noise points in a circle, without favoring the edge of the circle or similar. Then can try warping that. This is rejection sampling. watch out for edge of square, unless doing toroidal logic and using toroidal bn
 * also want to try toroidal progressive point set for taa
+* rename repo to something like "BNSDOT"
 
 Blog notes:
 * go in readme.md order for showing how to do it and results
@@ -51,6 +53,7 @@ Blog notes:
  * and mention connection to gaussian splats
 * uniform disk was made with geometry. you could do other shapes!
 * uniform disk vs uniform disk rejection - the border is sharper with disk. stays away from edges instead of a cookie cutter out. No bias to keep away from the edge.
+ * generalizes to any other shaped binary mask you might want blue noise for. scale shape to have the right number of points. then scale the points up to make them full size.
 
 How to generate blue noise wang tiles
 * To get a clean edge color, you make a temp image which has both sides of that edge, do a BN solve.

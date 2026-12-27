@@ -83,3 +83,6 @@ for u, v in p:
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
     f"out/image_{Path(density_file).stem}_{num_points}.png")
+
+#pr = np.hypot(*(p / 1 * 2 - 1).T)
+#print(np.histogram(pr, bins=10, range=(0, 1)))
