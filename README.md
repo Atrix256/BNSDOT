@@ -12,15 +12,17 @@ made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_squa
 
 ## Blue Noise In Disk
 
-Made with [uniform_disk.py](uniform_disk.py), [uniform_disk_rejection.py](uniform_disk_rejection.py) and [image.py](image.py)
+Made with [uniform_disk.py](uniform_disk.py), [uniform_disk_rejection.py](uniform_disk_rejection.py), [image.py](image.py), and [image2.py](image2.py)
+
 |   | Uniform | Linear Radius |
 | :--- | :--- | :--- |
-| Uniform Disk (1024)<br>linear was warped | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
+| Uniform Disk (1024)<br>Linear was warped | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
 | Uniform Disk Rejection (1024)<br>linear was warped | ![](out/uniform_disk_rejection_1024.png) | ![](out/uniform_disk_rejection_remapped_1024.png) |
 | Disk Image (1024) | ![](out/image_disk_1024.png) | ![](out/image_linear_radius_disk_1024.png) |
-| Uniform Disk (11)<br>linear was warped | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
-| Uniform Disk Rejection (11)<br>linear was warped | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
-| Disk Image (1024) | ![](out/image_disk_11.png) | ![](out/image_linear_radius_disk_11.png) |
+| Uniform Disk (11)<br>Linear was warped | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
+| Uniform Disk Rejection (11)<br>Linear was warped | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
+| Disk Image (11) | ![](out/image_disk_11.png) | ![](out/image_linear_radius_disk_11.png) |
+| Disk Image (11)<br>With center taken | ![](out/image2_disk_11.png) | ![](out/image2_linear_radius_disk_11.png) |
 
 ## Blue Noise Stippling
 
