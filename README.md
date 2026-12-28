@@ -41,6 +41,9 @@ TODO:
 * maybe want 12 points generated, since the center point being (0,0) isn't needed for AO?
  * this didn't work out well. there was no more sample in the middle.
  * maybe put a point in the center that's immovable, and solve for 11 more.
+* implement the tile stuff described below?
+ * including how to wang tile?
+
 
 Blog notes:
 * go in readme.md order for showing how to do it and results
@@ -59,9 +62,10 @@ Blog notes:
 * uniform disk vs uniform disk rejection - the border is sharper with disk. stays away from edges instead of a cookie cutter out. No bias to keep away from the edge.
  * generalizes to any other shaped binary mask you might want blue noise for. scale shape to have the right number of points. then scale the points up to make them full size.
 
-How to generate blue noise wang tiles
-* To get a clean edge color, you make a temp image which has both sides of that edge, do a BN solve.
- * that gives you the negative and positive side points to use as constraints for generating other tiles using that noise color.
- ? are the corners a problem? probably
-
-! could make an infinite scroll / infinite zoom demo in gigi of these blue noise wang tiles
+Tile notes:
+* sum up the density in a tile and multiply it by a global user tuneable value to get a point (tree) count for that tile
+* for each neighbor put some % strip of the density map around the tile (including corners)
+ * for tiles already generated, put the points that fall in that skirt. Do not allow these points to move during optimization.
+ * for tiles not already generated, calculate how many point should be there based on density of the section vs density of total and put them there.  Allow these points to move during optimization but throw them away after.
+* clamp each point to stay within its region while optimizing. Hopefully that works ok.
+ * alternately: if a point is outside, clip Laguerre cell to the tile, and put point in centroid of that.
