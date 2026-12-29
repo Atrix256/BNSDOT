@@ -22,7 +22,7 @@ seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 dft = sys.argv[5].lower() == "true" if len(sys.argv) > 5 else False
 
 target = sdot.Box([0, 0], [1, 1])
-tol = 2e-2       # stop when the RMS move is this fraction of sqrt(W2^2)
+tol = 2e-6       # stop when the RMS move is this fraction of sqrt(W2^2)
 max_iter = 200
 
 positions = uniform_in_support(target, num_points, seed)
