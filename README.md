@@ -39,14 +39,14 @@ Made with [progressive_uniform_square.py](progressive_uniform_square.py) and [un
 
 | Count | Sequence | DFT | Set | DFT |
 | :--- | :--- | :--- | :--- | :--- |
-| 128 | ![](out/progressive_uniform_square_1024_8_0.png) | ![](out/progressive_uniform_square_1024_8_0_dft.png) | ![](out/uniform_square_128.png) | ![](out/uniform_square_128_DFT.png) |
-| 256 | ![](out/progressive_uniform_square_1024_8_1.png) | ![](out/progressive_uniform_square_1024_8_1_dft.png) | ![](out/uniform_square_256.png) | ![](out/uniform_square_256_DFT.png) |
-| 384 | ![](out/progressive_uniform_square_1024_8_2.png) | ![](out/progressive_uniform_square_1024_8_2_dft.png) | ![](out/uniform_square_384.png) | ![](out/uniform_square_384_DFT.png) |
-| 512 | ![](out/progressive_uniform_square_1024_8_3.png) | ![](out/progressive_uniform_square_1024_8_3_dft.png) | ![](out/uniform_square_512.png) | ![](out/uniform_square_512_DFT.png) |
-| 640 | ![](out/progressive_uniform_square_1024_8_4.png) | ![](out/progressive_uniform_square_1024_8_4_dft.png) | ![](out/uniform_square_640.png) | ![](out/uniform_square_640_DFT.png) |
-| 768 | ![](out/progressive_uniform_square_1024_8_5.png) | ![](out/progressive_uniform_square_1024_8_5_dft.png) | ![](out/uniform_square_768.png) | ![](out/uniform_square_768_DFT.png) |
-| 896 | ![](out/progressive_uniform_square_1024_8_6.png) | ![](out/progressive_uniform_square_1024_8_6_dft.png) | ![](out/uniform_square_896.png) | ![](out/uniform_square_896_DFT.png) |
-| 1024 | ![](out/progressive_uniform_square_1024_8_7.png) | ![](out/progressive_uniform_square_1024_8_7_dft.png) | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_DFT.png) |
+| 128 | ![](out/progressive_uniform_square_1024_8_0.png) | ![](out/progressive_uniform_square_1024_8_0_dft.png) | ![](out/uniform_square_128.png) | ![](out/uniform_square_128_dft.png) |
+| 256 | ![](out/progressive_uniform_square_1024_8_1.png) | ![](out/progressive_uniform_square_1024_8_1_dft.png) | ![](out/uniform_square_256.png) | ![](out/uniform_square_256_dft.png) |
+| 384 | ![](out/progressive_uniform_square_1024_8_2.png) | ![](out/progressive_uniform_square_1024_8_2_dft.png) | ![](out/uniform_square_384.png) | ![](out/uniform_square_384_dft.png) |
+| 512 | ![](out/progressive_uniform_square_1024_8_3.png) | ![](out/progressive_uniform_square_1024_8_3_dft.png) | ![](out/uniform_square_512.png) | ![](out/uniform_square_512_dft.png) |
+| 640 | ![](out/progressive_uniform_square_1024_8_4.png) | ![](out/progressive_uniform_square_1024_8_4_dft.png) | ![](out/uniform_square_640.png) | ![](out/uniform_square_640_dft.png) |
+| 768 | ![](out/progressive_uniform_square_1024_8_5.png) | ![](out/progressive_uniform_square_1024_8_5_dft.png) | ![](out/uniform_square_768.png) | ![](out/uniform_square_768_dft.png) |
+| 896 | ![](out/progressive_uniform_square_1024_8_6.png) | ![](out/progressive_uniform_square_1024_8_6_dft.png) | ![](out/uniform_square_896.png) | ![](out/uniform_square_896_dft.png) |
+| 1024 | ![](out/progressive_uniform_square_1024_8_7.png) | ![](out/progressive_uniform_square_1024_8_7_dft.png) | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_dft.png) |
 
 
 TODO:
