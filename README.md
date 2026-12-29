@@ -73,6 +73,7 @@ Blog notes:
  * generalizes to any other shaped binary mask you might want blue noise for. scale shape to have the right number of points. then scale the points up to make them full size.
 * show the dft difference in the progressive vs non progressive 1024 blue noise points. Actually, for each count in the progressiveness.
 * progressive points are lower quality, probably unavoidable. unsure if there is a higher quality way to make progressive points though. there may be.
+ * currently every step of the progressive sequence is weighted equally for quality. could weigh sparser or denser more heavily for better quality there.
 
 Tile notes:
 * sum up the density in a tile and multiply it by a global user tuneable value to get a point (tree) count for that tile
