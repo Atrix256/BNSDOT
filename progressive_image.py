@@ -12,7 +12,7 @@ start_time = time.perf_counter()
 os.makedirs("out", exist_ok=True)
 
 if len(sys.argv) < 4:
-    print("Usage: python progressive_image.py <filename> <num_points> <num_groups> <out_img_width> <out_img_height> [seed]")
+    print("Usage: python progressive_image.py <filename> <num_points> <num_groups> <out_img_width> <out_img_height> [seed] [toroidal]")
     sys.exit(1)
 
 density_file = sys.argv[1]  # Image file to use for density
@@ -21,6 +21,7 @@ num_groups = int(sys.argv[3])
 img_sizeX = int(sys.argv[4])
 img_sizeY = int(sys.argv[5])
 seed = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+toroidal = sys.argv[7].lower() == "true" if len(sys.argv) > 7 else False
 
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
 density_floor = 1e-5   # minimum density

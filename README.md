@@ -64,10 +64,13 @@ Made with [progressive_image.py](progressive_image.py)
 
 
 TODO:
-* maybe have a progressive point set of 32 points?
-* also want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed.
+* make a toroidal blob noise for tree density. make progressive.
 * also want a (gigi?) demo showing how you can reduce density with distance. control falloff radius and power? blobnoise?
-* maybe see how to make it run on gpu?
+ * both with points
+ * and with 3d rendered trees. random rotation, rasterized, instanced.  ray march terrain under it, from height map. skybox. height based color for terrain
+* maybe see how to make it run on gpu? should be faster
+! see what fsot / bnot claim. refamiliarize with those papers and capabilities
+* want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed.
 
 Blog notes:
 * go in readme.md order for showing how to do it and results

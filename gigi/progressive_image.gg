@@ -1,0 +1,212 @@
+{
+    "$schema": "gigischema.json",
+    "version": "1.01",
+    "variables": [
+        {
+            "name": "RenderSize",
+            "type": "Uint2",
+            "dflt": "512, 512",
+            "visibility": "User"
+        },
+        {
+            "name": "ShowDensityMap",
+            "type": "Bool",
+            "dflt": "false",
+            "visibility": "User"
+        },
+        {
+            "name": "DensityMapTransparency",
+            "type": "Float",
+            "dflt": "0.5f",
+            "visibility": "User",
+            "UISettings": {
+                "UIHint": "Slider",
+                "min": "0.0",
+                "max": "1.0"
+            }
+        },
+        {
+            "name": "Scale",
+            "type": "Float",
+            "dflt": "1.0",
+            "visibility": "User",
+            "UISettings": {
+                "UIHint": "Slider",
+                "min": "0.25",
+                "max": "4.0f"
+            }
+        },
+        {
+            "name": "Offset",
+            "type": "Float2",
+            "dflt": "0.0f, 0.0f",
+            "visibility": "User"
+        },
+        {
+            "name": "DrawPointsDispatch",
+            "type": "Uint3",
+            "dflt": "1024, 1, 1",
+            "visibility": "User"
+        },
+        {
+            "name": "MouseState",
+            "type": "Float4",
+            "visibility": "Host"
+        }
+    ],
+    "shaders": [
+        {
+            "name": "DrawPoints",
+            "fileName": "draw_points.hlsl",
+            "NumThreads": [
+                64,
+                1,
+                1
+            ],
+            "resources": [
+                {
+                    "name": "color",
+                    "access": "UAV",
+                    "type": "Texture"
+                },
+                {
+                    "name": "points",
+                    "access": "SRV",
+                    "type": "Buffer",
+                    "buffer": {
+                        "type": "Float2"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "DrawDensity",
+            "fileName": "draw_density.hlsl",
+            "resources": [
+                {
+                    "name": "color",
+                    "access": "UAV",
+                    "type": "Texture"
+                },
+                {
+                    "name": "density",
+                    "access": "SRV",
+                    "type": "Texture"
+                }
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "resourceTexture": {
+                "name": "Color",
+                "editorPos": [
+                    -39.0,
+                    -5.0
+                ],
+                "visibility": "Exported",
+                "format": {
+                    "format": "RGBA8_Unorm_sRGB"
+                },
+                "size": {
+                    "variable": {
+                        "name": "RenderSize"
+                    }
+                }
+            }
+        },
+        {
+            "actionComputeShader": {
+                "name": "DrawPoints",
+                "editorPos": [
+                    213.0,
+                    15.0
+                ],
+                "linkProperties": [
+                    {},
+                    {}
+                ],
+                "connections": [
+                    {
+                        "srcPin": "color",
+                        "dstNode": "DrawDensity",
+                        "dstPin": "color"
+                    },
+                    {
+                        "srcPin": "points",
+                        "dstNode": "Points",
+                        "dstPin": "resource"
+                    }
+                ],
+                "shader": {
+                    "name": "DrawPoints"
+                },
+                "dispatchSize": {
+                    "variable": {
+                        "name": "DrawPointsDispatch"
+                    }
+                }
+            }
+        },
+        {
+            "resourceBuffer": {
+                "name": "Points",
+                "editorPos": [
+                    -37.0,
+                    98.0
+                ],
+                "transient": false,
+                "visibility": "Imported",
+                "format": {
+                    "type": "Float2"
+                }
+            }
+        },
+        {
+            "actionComputeShader": {
+                "name": "DrawDensity",
+                "editorPos": [
+                    85.0,
+                    2.0
+                ],
+                "linkProperties": [
+                    {},
+                    {}
+                ],
+                "connections": [
+                    {
+                        "srcPin": "color",
+                        "dstNode": "Color",
+                        "dstPin": "resource"
+                    },
+                    {
+                        "srcPin": "density",
+                        "dstNode": "Density",
+                        "dstPin": "resource"
+                    }
+                ],
+                "shader": {
+                    "name": "DrawDensity"
+                },
+                "dispatchSize": {
+                    "node": {
+                        "name": "Color"
+                    }
+                }
+            }
+        },
+        {
+            "resourceTexture": {
+                "name": "Density",
+                "editorPos": [
+                    -37.0,
+                    50.0
+                ],
+                "visibility": "Imported"
+            }
+        }
+    ],
+    "PrimaryOutput": {
+        "name": "Color"
+    }
+}

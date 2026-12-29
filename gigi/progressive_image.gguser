@@ -1,0 +1,36 @@
+{
+    "version": "2.0",
+    "snapshot": {
+        "resourceViewNodeIndex": 1,
+        "resourceViewResourceIndex": 3,
+        "importedResources": [
+            {
+                "nodeName": "Density",
+                "texture": {
+                    "fileName": "blobnoise.png",
+                    "binaryFormat": "Any"
+                }
+            },
+            {
+                "nodeName": "Points",
+                "isATexture": false,
+                "buffer": {
+                    "fileName": "progressive_image_blobnoise_8192_8.csv",
+                    "CSVHeaderRow": false,
+                    "type": "Float2",
+                    "BLASOpaque": true
+                }
+            }
+        ],
+        "savedVariables": [
+            {
+                "name": "ShowDensityMap",
+                "value": "false"
+            },
+            {
+                "name": "Scale",
+                "value": "1.185000"
+            }
+        ]
+    }
+}
