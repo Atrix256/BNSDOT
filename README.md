@@ -48,12 +48,26 @@ Made with [progressive_uniform_square.py](progressive_uniform_square.py) and [un
 | 896 | ![](out/progressive_uniform_square_1024_8_6.png) | ![](out/progressive_uniform_square_1024_8_6_dft.png) | ![](out/uniform_square_896.png) | ![](out/uniform_square_896_dft.png) |
 | 1024 | ![](out/progressive_uniform_square_1024_8_7.png) | ![](out/progressive_uniform_square_1024_8_7_dft.png) | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_dft.png) |
 
+Made with [progressive_image.py](progressive_image.py)
+
+| Count | Sequence | Set |
+| :--- | :--- | :--- |
+| 8192 | ![](out/progressive_image_zebras_65536_8_0.png) | ![](out/image_zebras_8192.png) |
+| 16384 | ![](out/progressive_image_zebras_65536_8_1.png) | ![](out/image_zebras_16384.png) |
+| 24576 | ![](out/progressive_image_zebras_65536_8_2.png) | ![](out/image_zebras_24576.png) |
+| 32768 | ![](out/progressive_image_zebras_65536_8_3.png) | ![](out/image_zebras_32768.png) |
+| 40960 | ![](out/progressive_image_zebras_65536_8_4.png) | ![](out/image_zebras_40960.png) |
+| 49152 | ![](out/progressive_image_zebras_65536_8_5.png) | ![](out/image_zebras_49152.png) |
+| 57344 | ![](out/progressive_image_zebras_65536_8_6.png) | ![](out/image_zebras_57344.png) |
+| 65536 | ![](out/progressive_image_zebras_65536_8_7.png) | ![](out/image_zebras_65536.png) |
+
+
 
 TODO:
-* make a progressive image script. no DFT needed
-* also want to try toroidal progressive point set for taa
-* implement the tile stuff described below?
- * including how to wang tile?
+* maybe have a progressive point set of 32 points?
+* also want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed.
+* also want a (gigi?) demo showing how you can reduce density with distance. control falloff radius and power? blobnoise?
+* maybe see how to make it run on gpu?
 
 Blog notes:
 * go in readme.md order for showing how to do it and results
@@ -74,6 +88,7 @@ Blog notes:
 * show the dft difference in the progressive vs non progressive 1024 blue noise points. Actually, for each count in the progressiveness.
 * progressive points are lower quality, probably unavoidable. unsure if there is a higher quality way to make progressive points though. there may be.
  * currently every step of the progressive sequence is weighted equally for quality. could weigh sparser or denser more heavily for better quality there.
+* talk about the possibility of wang tiling
 
 Tile notes:
 * sum up the density in a tile and multiply it by a global user tuneable value to get a point (tree) count for that tile

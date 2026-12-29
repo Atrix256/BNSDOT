@@ -35,3 +35,14 @@ python ./uniform_square.py 640 256 0 True
 python ./uniform_square.py 768 256 0 True
 python ./uniform_square.py 896 256 0 True
 python ./uniform_square.py 1024 256 0 True
+
+python ./progressive_image.py zebras.png 65536 8 512 512 0
+
+python ./image.py zebras.png 8192 512 512 0
+python ./image.py zebras.png 16384 512 512 0
+python ./image.py zebras.png 24576 512 512 0
+python ./image.py zebras.png 32768 512 512 0
+python ./image.py zebras.png 40960 512 512 0
+python ./image.py zebras.png 49152 512 512 0
+python ./image.py zebras.png 57344 512 512 0
+python ./image.py zebras.png 65536 512 512 0
