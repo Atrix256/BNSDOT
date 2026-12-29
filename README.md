@@ -33,17 +33,27 @@ Made with [image.py](image.py)
 | Tree | ![](tree.png) | ![](out/image_tree_65536.png) | ![](out/image_tree_16384.png) | ![](out/image_tree_4096.png) |
 | Zebras | ![](zebras.png) | ![](out/image_zebras_65536.png) | ![](out/image_zebras_16384.png) | ![](out/image_zebras_4096.png) |
 
+## Progressive Blue Noise
+
+Made with [progressive_uniform_square.py](progressive_uniform_square.py) and [uniform_square.py](uniform_square.py)
+
+| Count | Sequence | DFT | Set | DFT |
+| :--- | :--- | :--- | :--- | :--- |
+| 128 | ![](out/progressive_uniform_square_1024_8_0.png) | ![](out/progressive_uniform_square_1024_8_0_dft.png) | ![](out/uniform_square_128.png) | ![](out/uniform_square_128_DFT.png) |
+| 256 | ![](out/progressive_uniform_square_1024_8_1.png) | ![](out/progressive_uniform_square_1024_8_1_dft.png) | ![](out/uniform_square_256.png) | ![](out/uniform_square_256_DFT.png) |
+| 384 | ![](out/progressive_uniform_square_1024_8_2.png) | ![](out/progressive_uniform_square_1024_8_2_dft.png) | ![](out/uniform_square_384.png) | ![](out/uniform_square_384_DFT.png) |
+| 512 | ![](out/progressive_uniform_square_1024_8_3.png) | ![](out/progressive_uniform_square_1024_8_3_dft.png) | ![](out/uniform_square_512.png) | ![](out/uniform_square_512_DFT.png) |
+| 640 | ![](out/progressive_uniform_square_1024_8_4.png) | ![](out/progressive_uniform_square_1024_8_4_dft.png) | ![](out/uniform_square_640.png) | ![](out/uniform_square_640_DFT.png) |
+| 768 | ![](out/progressive_uniform_square_1024_8_5.png) | ![](out/progressive_uniform_square_1024_8_5_dft.png) | ![](out/uniform_square_768.png) | ![](out/uniform_square_768_DFT.png) |
+| 896 | ![](out/progressive_uniform_square_1024_8_6.png) | ![](out/progressive_uniform_square_1024_8_6_dft.png) | ![](out/uniform_square_896.png) | ![](out/uniform_square_896_DFT.png) |
+| 1024 | ![](out/progressive_uniform_square_1024_8_7.png) | ![](out/progressive_uniform_square_1024_8_7_dft.png) | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_DFT.png) |
+
 
 TODO:
-* have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
-* then make a version that orders the points for progressiveness
+* make a progressive image script. no DFT needed
 * also want to try toroidal progressive point set for taa
-* maybe want 12 points generated, since the center point being (0,0) isn't needed for AO?
- * this didn't work out well. there was no more sample in the middle.
- * maybe put a point in the center that's immovable, and solve for 11 more.
 * implement the tile stuff described below?
  * including how to wang tile?
-
 
 Blog notes:
 * go in readme.md order for showing how to do it and results
@@ -61,6 +71,8 @@ Blog notes:
 * uniform disk was made with geometry. you could do other shapes!
 * uniform disk vs uniform disk rejection - the border is sharper with disk. stays away from edges instead of a cookie cutter out. No bias to keep away from the edge.
  * generalizes to any other shaped binary mask you might want blue noise for. scale shape to have the right number of points. then scale the points up to make them full size.
+* show the dft difference in the progressive vs non progressive 1024 blue noise points. Actually, for each count in the progressiveness.
+* progressive points are lower quality, probably unavoidable. unsure if there is a higher quality way to make progressive points though. there may be.
 
 Tile notes:
 * sum up the density in a tile and multiply it by a global user tuneable value to get a point (tree) count for that tile

@@ -10,12 +10,13 @@ start_time = time.perf_counter()
 os.makedirs("out", exist_ok=True)
 
 if len(sys.argv) < 3:
-    print("Usage: python uniform_square.py <num_points> <img_size> [seed]")
+    print("Usage: python uniform_square.py <num_points> <img_size> [seed] [dft]")
     sys.exit(1)
 
 num_points = int(sys.argv[1])
 img_size = int(sys.argv[2])
 seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+dft = sys.argv[4].lower() == "true" if len(sys.argv) > 4 else False
 
 def print_cost(iteration, positions, plan):
     print(f"iteration {iteration}: W2^2 = {float(plan.cost):.9g}")
@@ -32,18 +33,6 @@ p = np.asarray(p) % 1.0        # points can drift outside [0,1)
 print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/uniform_square_{num_points}\n")
 
 np.savetxt(f"out/uniform_square_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
-
-# Save the points as a PNG image for visualization
-img = np.full((img_size, img_size), 255, dtype=np.uint8)
-px = np.clip((p[:, 0] * img_size).astype(int), 0, img_size - 1)
-py = np.clip(((1.0 - p[:, 1]) * img_size).astype(int), 0, img_size - 1)  # Flips Y so 0 is bottom
-img[py, px] = 0
-Image.fromarray(img).save(f"out/uniform_square_{num_points}.png")
-
-# Save a 2x2 tiled version of the image that is toroidally shifted so that the original image is centered
-tiled_img = np.tile(img, (2, 2))
-tiled_img = np.roll(tiled_img, (img_size // 2, img_size // 2), axis=(0, 1))
-Image.fromarray(tiled_img).save(f"out/uniform_square_{num_points}_tiled.png")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
@@ -73,6 +62,16 @@ for u, v in p:
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
     f"out/uniform_square_{num_points}.png")
+
+if dft:
+    # DFT magnitude, computed from the points at integer frequencies
+    k = np.arange(img_size) - img_size // 2
+    ex = np.exp(-2j * np.pi * np.outer(p[:, 0], k))
+    ey = np.exp(-2j * np.pi * np.outer(p[:, 1], -k))   # -k puts +y frequencies at the top
+    mag = np.abs(ey.T @ ex) / np.sqrt(len(p))          # white noise averages about 0.9
+    mag[img_size // 2, img_size // 2] = 0              # hide the DC spike
+    Image.fromarray(np.round(np.clip(mag / 2, 0, 1) * 255).astype(np.uint8)).save(
+        f"out/uniform_square_{num_points}_dft.png")
 
 # Save a 2x2 tiled version of the image that is toroidally shifted so that the original image is centered
 tiled_img = np.tile(img, (2, 2))

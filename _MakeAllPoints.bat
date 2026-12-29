@@ -25,3 +25,13 @@ python ./image.py flower.png 65536 512 512 0
 python ./image.py tree.png 4096 512 512 0
 python ./image.py tree.png 16384 512 512 0
 python ./image.py tree.png 65536 512 512 0
+
+python ./progressive_uniform_square.py 1024 8 256 0 True
+python ./uniform_square.py 128 256 0 True
+python ./uniform_square.py 256 256 0 True
+python ./uniform_square.py 384 256 0 True
+python ./uniform_square.py 512 256 0 True
+python ./uniform_square.py 640 256 0 True
+python ./uniform_square.py 768 256 0 True
+python ./uniform_square.py 896 256 0 True
+python ./uniform_square.py 1024 256 0 True
