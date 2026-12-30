@@ -64,8 +64,10 @@ Made with [progressive_image.py](progressive_image.py)
 
 
 TODO:
+* make webgpu of gigi technique.
+* toroidal progressiveness of square, and of image. N groups. M lte N groups max at once.
 ! see what fsot / bnot claim. refamiliarize with those papers and capabilities
-* want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed.
+* want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed. Could try making it projective blue noise too for better convergence.
 
 Work notes:
 * 11 point in disk with right distribution and center taken
