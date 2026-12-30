@@ -118,11 +118,6 @@
                     "name": "color",
                     "access": "UAV",
                     "type": "Texture"
-                },
-                {
-                    "name": "density",
-                    "access": "SRV",
-                    "type": "Texture"
                 }
             ]
         }
@@ -132,8 +127,8 @@
             "resourceTexture": {
                 "name": "Color",
                 "editorPos": [
-                    -39.0,
-                    -5.0
+                    -37.0,
+                    18.0
                 ],
                 "visibility": "Exported",
                 "format": {
@@ -198,21 +193,15 @@
                 "name": "DrawDensity",
                 "editorPos": [
                     85.0,
-                    2.0
+                    18.0
                 ],
                 "linkProperties": [
-                    {},
                     {}
                 ],
                 "connections": [
                     {
                         "srcPin": "color",
                         "dstNode": "Color",
-                        "dstPin": "resource"
-                    },
-                    {
-                        "srcPin": "density",
-                        "dstNode": "Density",
                         "dstPin": "resource"
                     }
                 ],
@@ -225,18 +214,13 @@
                     }
                 }
             }
-        },
-        {
-            "resourceTexture": {
-                "name": "Density",
-                "editorPos": [
-                    -37.0,
-                    50.0
-                ],
-                "visibility": "Imported"
-            }
         }
     ],
+    "buildSettings": {
+        "outDX12": "dx12/",
+        "outUE_5_3": "UE_5_3/",
+        "outWebGPU": "WebGPU/"
+    },
     "PrimaryOutput": {
         "name": "Color"
     }

@@ -13,10 +13,10 @@
 	if (/*$(Variable:ShowDensityMap)*/)
 	{
 		uint2 densitySize;
-		density.GetDimensions(densitySize.x, densitySize.y);
+		/*$(Image2D:blobnoise.png:RGBA8_UNorm:float4:false:false)*/.GetDimensions(densitySize.x, densitySize.y);
 		int2 densityPx = int2(pxWorldPos * float2(densitySize)) % densitySize;
 
-		float shade = density[densityPx];
+		float shade = /*$(Image2D:blobnoise.png:RGBA8_UNorm:float4:false:false)*/[densityPx].x;
 		shade = lerp(shade, 1.0f, /*$(Variable:DensityMapTransparency)*/);
 
 		c = shade.xxx;
@@ -34,5 +34,4 @@
 /*
 Shader Resources:
 	Texture color (as UAV)
-	Texture density (as SRV)
 */

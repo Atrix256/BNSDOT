@@ -16,7 +16,7 @@ int2 WorldPosToPixel(float2 worldPos)
 
 int GetWorldPosFalloffLevel(float2 worldPos)
 {
-    float2 mouseWorldPos = PixelToWorldPos(/*$(Variable:MouseState)*/.xy);
+    float2 mouseWorldPos = PixelToWorldPos(int2(/*$(Variable:MouseState)*/.xy));
 
     float distToMouse = length(mouseWorldPos - worldPos);
     float distToMousePercent = distToMouse / /*$(Variable:FalloffRadius)*/;
