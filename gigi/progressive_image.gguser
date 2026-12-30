@@ -21,36 +21,6 @@
                     "BLASOpaque": true
                 }
             }
-        ],
-        "savedVariables": [
-            {
-                "name": "ShowDensityMap",
-                "value": "false"
-            },
-            {
-                "name": "DensityMapTransparency",
-                "value": "0.500000"
-            },
-            {
-                "name": "Scale",
-                "value": "1.000000"
-            },
-            {
-                "name": "Offset",
-                "value": "0.000000,0.000000"
-            },
-            {
-                "name": "FalloffRadius",
-                "value": "0.500000"
-            },
-            {
-                "name": "FalloffPower",
-                "value": "0.250000"
-            },
-            {
-                "name": "ShowFalloff",
-                "value": "true"
-            }
         ]
     }
 }

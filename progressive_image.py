@@ -51,7 +51,7 @@ pb = []
 cfg = []
 for group_index in range(num_groups):
     num_total.append(num_points * (group_index+1) // num_groups) # every point gets the same mass
-    pb.append(sdot.OtProblem(sdot.SumOfDiracs(positions[:num_total[group_index]]), target, periodicity=False))
+    pb.append(sdot.OtProblem(sdot.SumOfDiracs(positions[:num_total[group_index]]), target, periodicity=toroidal))
     cfg.append(sdot.Iterative(tol=1e-4 / num_total[group_index]))
 
 for iteration in range(max_iter + 1):
@@ -79,6 +79,8 @@ for iteration in range(max_iter + 1):
 
     # Lloyd step: move points toward their barycenters
     positions = np.asarray(positions) + disp
+    if toroidal:
+        positions %= extent   # keep the points in the fundamental domain
     rms_move = np.sqrt(np.sum(disp**2) / num_points)
 
     if rms_move <= tol * np.sqrt(average_cost / num_points) or iteration == max_iter:
