@@ -27,7 +27,7 @@ sys.argv[1:] = args
 fixed = np.unique(np.concatenate(fixed_sets), axis=0)
 
 if len(sys.argv) < 5:
-    print("Usage: python image.py <filename> <num_points> <out_img_width> <out_img_height> [seed] [background_disk] [-fixed <filename> <offsetX> <offsetY>]...")
+    print("Usage: python image2.py <filename> <num_points> <out_img_width> <out_img_height> [seed] [background_disk] [radius_sort] [-fixed <filename> <offsetX> <offsetY>]...")
     sys.exit(1)
 
 density_file = sys.argv[1]  # Image file to use for density
@@ -36,6 +36,7 @@ img_sizeX = int(sys.argv[3])
 img_sizeY = int(sys.argv[4])
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 background_disk = sys.argv[6].lower() == "true" if len(sys.argv) > 6 else False
+radius_sort = sys.argv[7].lower() == "true" if len(sys.argv) > 7 else False
 
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
 density_floor = 1e-5   # minimum density
@@ -91,6 +92,12 @@ p = positions[:num_points]   # the output text file holds only the new points
 # Back to [0,1)^2. A non-square image is stretched to fill the square: remove
 # "/ extent" to keep its aspect ratio instead
 p = np.clip(np.asarray(p) / extent, 0.0, np.nextafter(1.0, 0.0))
+
+# Order the points from nearest to farthest from the center of the output square
+if radius_sort:
+    p = p[np.argsort(np.hypot(*(p - 0.5).T), kind="stable")]
+    #for (x, y), d in zip(p, np.hypot(*(p - 0.5).T)):
+    #    print(f"({x:.9g}, {y:.9g})  distance = {d:.9g}")
 
 print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/image2_{Path(density_file).stem}_{num_points}\n")
 
