@@ -3,12 +3,6 @@
     "version": "1.01",
     "variables": [
         {
-            "name": "RenderSize",
-            "type": "Uint2",
-            "dflt": "512, 512",
-            "visibility": "User"
-        },
-        {
             "name": "ShowDensityMap",
             "type": "Bool",
             "dflt": "false",
@@ -40,18 +34,55 @@
             "name": "Offset",
             "type": "Float2",
             "dflt": "0.0f, 0.0f",
+            "visibility": "User",
+            "UISettings": {
+                "UIHint": "Slider",
+                "min": "-1.0f",
+                "max": "1.0f"
+            }
+        },
+        {
+            "name": "FalloffRadius",
+            "type": "Float",
+            "dflt": "0.25f",
             "visibility": "User"
         },
         {
-            "name": "DrawPointsDispatch",
-            "type": "Uint3",
-            "dflt": "1024, 1, 1",
+            "name": "FalloffPower",
+            "type": "Float",
+            "dflt": "1.0f",
+            "visibility": "User"
+        },
+        {
+            "name": "FalloffLevels",
+            "type": "Uint",
+            "dflt": "8",
+            "visibility": "User"
+        },
+        {
+            "name": "ShowFalloff",
+            "type": "Bool",
+            "dflt": "true",
             "visibility": "User"
         },
         {
             "name": "MouseState",
             "type": "Float4",
             "visibility": "Host"
+        },
+        {
+            "name": "RenderSize",
+            "type": "Uint2",
+            "dflt": "512, 512",
+            "visibility": "User",
+            "UIGroup": "Internal"
+        },
+        {
+            "name": "DrawPointsDispatch",
+            "type": "Uint3",
+            "dflt": "1024, 1, 1",
+            "visibility": "User",
+            "UIGroup": "Internal"
         }
     ],
     "shaders": [
@@ -152,8 +183,8 @@
             "resourceBuffer": {
                 "name": "Points",
                 "editorPos": [
-                    -37.0,
-                    98.0
+                    91.0,
+                    82.0
                 ],
                 "transient": false,
                 "visibility": "Imported",

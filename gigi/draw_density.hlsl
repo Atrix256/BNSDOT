@@ -1,27 +1,43 @@
 // Unnamed technique, shader DrawDensity
 /*$(ShaderResources)*/
 
+/*$(Embed:shared.hlsli)*/
+
 /*$(_compute:main)*/(uint3 DTid : SV_DispatchThreadID)
 {
 	uint2 px = DTid.xy;
 
-	if (!/*$(Variable:ShowDensityMap)*/)
+	float3 c = float3(0.0f, 0.0f, 0.0f);
+
+	if (/*$(Variable:ShowDensityMap)*/)
 	{
-		color[px] = float4(0.0f, 0.0f, 0.0f, 1.0f);
-		return;
+		float2 uv = (float2(px) + 0.5f) / float2(/*$(Variable:RenderSize)*/);
+		uv *= /*$(Variable:Scale)*/;
+		uv += /*$(Variable:Offset)*/;
+
+		uint2 densitySize;
+		density.GetDimensions(densitySize.x, densitySize.y);
+		int2 densityPx = int2(uv * float2(densitySize)) % densitySize;
+
+		float shade = density[densityPx];
+		shade = lerp(shade, 1.0f, /*$(Variable:DensityMapTransparency)*/);
+
+		float3 c = shade.xxx;
 	}
 
-	float2 uv = (float2(px) + 0.5f) / float2(/*$(Variable:RenderSize)*/);
-	uv *= /*$(Variable:Scale)*/;
+	if (/*$(Variable:ShowFalloff)*/)
+	{
+		float distToMouse = length((float2(/*$(Variable:MouseState)*/.xy) - float2(px)) / float2(/*$(Variable:RenderSize)*/));
+		float distToMousePercent = distToMouse / /*$(Variable:FalloffRadius)*/;
+		distToMousePercent *= /*$(Variable:Scale)*/;
+		distToMousePercent = pow(distToMousePercent, /*$(Variable:FalloffPower)*/);
+		if (distToMousePercent < 1.0f)
+		{
+			float distToMousePercentQuantized = floor(distToMousePercent * float(/*$(Variable:FalloffLevels)*/-1)) / float(/*$(Variable:FalloffLevels)*/-1);
 
-	uint2 densitySize;
-	density.GetDimensions(densitySize.x, densitySize.y);
-	uint2 densityPx = uint2(uv * float2(densitySize)) % densitySize;
-
-	float shade = density[densityPx];
-	shade = lerp(shade, 1.0f, /*$(Variable:DensityMapTransparency)*/);
-
-	float3 c = shade.xxx;
+			c.r = 1.0f - distToMousePercentQuantized;
+		}
+	}
 
 	color[px] = float4(c, 1.0f);
 }
