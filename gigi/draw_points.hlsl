@@ -7,18 +7,21 @@
 {
 	uint threadId = DTid.x;
 
-	uint numItems;
+	uint numPoints;
 	uint stride;
-	points.GetDimensions(numItems, stride);
+	points.GetDimensions(numPoints, stride);
 
-	uint itemsPerThread = numItems / /*$(Variable:DrawPointsDispatch)*/.x;
-	uint firstIndex = itemsPerThread * threadId;
+	uint pointsPerThread = numPoints / /*$(Variable:DrawPointsDispatch)*/.x;
+	uint firstIndex = pointsPerThread * threadId;
 
 	int numTilesSide = ceil(/*$(Variable:Scale)*/);
 
-	for (uint i = 0; i < itemsPerThread; ++i)
+	uint itemsPerFalloffLevel = numPoints / /*$(Variable:FalloffLevels)*/;
+
+	for (uint i = 0; i < pointsPerThread; ++i)
 	{
-		float2 p = points[firstIndex+i];
+		uint pointIndex = firstIndex+i;
+		float2 p = points[pointIndex];
 		p.y = 1.0f - p.y;
 
 		// starting at -1, and <= because of the offset in [-1, 1]
@@ -26,7 +29,14 @@
 		{
 			for (int ix = -1; ix <= numTilesSide; ++ix)
 			{
-				int2 px = int2((p + float2(ix, iy) - /*$(Variable:Offset)*/) * float2(/*$(Variable:RenderSize)*/) / /*$(Variable:Scale)*/);
+				float2 worldPos = p + float2(ix, iy);
+
+				int falloffLevel = GetWorldPosFalloffLevel(worldPos);
+
+				if (pointIndex >= (falloffLevel+1) * itemsPerFalloffLevel)
+					continue;
+
+				int2 px = WorldPosToPixel(worldPos);
 
 				if (all(px >= 0) && all(px < /*$(Variable:RenderSize)*/))
 					color[px] = float4(0.0f, 1.0f, 0.0f, 1.0f);

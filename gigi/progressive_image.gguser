@@ -3,10 +3,6 @@
     "snapshot": {
         "resourceViewNodeIndex": 1,
         "resourceViewResourceIndex": 3,
-        "cameraAltitudeAzimuth": [
-            -0.004999999888241291,
-            6.2781853675842289
-        ],
         "importedResources": [
             {
                 "nodeName": "Density",
@@ -32,6 +28,10 @@
                 "value": "false"
             },
             {
+                "name": "DensityMapTransparency",
+                "value": "0.500000"
+            },
+            {
                 "name": "Scale",
                 "value": "1.000000"
             },
@@ -41,11 +41,11 @@
             },
             {
                 "name": "FalloffRadius",
-                "value": "0.250000"
+                "value": "0.500000"
             },
             {
                 "name": "FalloffPower",
-                "value": "1.000000"
+                "value": "0.250000"
             },
             {
                 "name": "ShowFalloff",
