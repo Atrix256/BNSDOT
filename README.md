@@ -64,14 +64,13 @@ Made with [progressive_image.py](progressive_image.py)
 
 
 TODO:
-* make webgpu of gigi technique and put on demofox to share
 * toroidal progressiveness of square, and of image. N groups. M lte N groups max at once.
 ! see what fsot / bnot claim. refamiliarize with those papers and capabilities
 * want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed. Could try making it projective blue noise too for better convergence.
 
 Work notes:
 * 11 point in disk with right distribution and center taken. sorted by radius ascending to get the same benefits of the spiral
-* the gigi demo / progressive tileable forest density
+* progressive density around a point: https://demofox.org/ProgressiveDots/
 * there is a way to make it run on the gpu apparently, so could be faster.
  * can alsollelize stuff on the cpu in python with a little effort, for progressive stff
 
