@@ -64,7 +64,7 @@ for iteration in range(max_iter + 1):
     disp = np.zeros((num_points, 2))    # summed offsets to barycenters
     count = np.zeros((num_points, 1))   # how many groups contain each point
     plan = []
-    for group_index in range(num_groups):
+    for group_index in range(num_opt_groups):
         try:
             plan.append(pb[group_index].solve(cfg[group_index]))  # warm-started from the previous solve
         except sdot.OtNotConverged as e:
@@ -72,11 +72,15 @@ for iteration in range(max_iter + 1):
                 raise
             plan.append(e.solution)
 
-        n = num_total[group_index]
-        d = np.asarray(plan[group_index].barycenters) - positions[:n]
-        d -= np.round(d)                # take the short way around the square
-        disp[:n] += d
-        count[:n] += 1
+        point_group_index = 0
+        for membership_index in range(num_groups):
+            if opt_groups[group_index][membership_index]:
+                d = plan[group_index].barycenters[point_group_index * points_per_group : (point_group_index+1) * points_per_group]
+                d -= positions[membership_index*points_per_group:(membership_index+1)*points_per_group]
+                d -= np.round(d)                # take the short way around the square
+                disp[membership_index*points_per_group:(membership_index+1)*points_per_group] += d
+                count[membership_index*points_per_group:(membership_index+1)*points_per_group] += 1
+                point_group_index = point_group_index + 1
 
     average_cost = np.mean([p.cost * n for p, n in zip(plan, num_total)])
     print(f"iteration {iteration}: avg N*W2^2 = {average_cost:.9g}")
@@ -95,9 +99,9 @@ for iteration in range(max_iter + 1):
 
 positions = np.asarray(positions) % 1.0
 
-print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/progressive_uniform_square_{num_points}_{num_groups}\n")
+print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/toroidal_progressive_uniform_square_{num_points}_{num_groups}\n")
 
-np.savetxt(f"out/progressive_uniform_square_{num_points}_{num_groups}.txt", positions, delimiter=", ", newline=",\n", fmt="%.9g")
+np.savetxt(f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}.txt", positions, delimiter=", ", newline=",\n", fmt="%.9g")
 
 for group_index in range(num_groups):
     p = positions[:num_total[group_index]]
