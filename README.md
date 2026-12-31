@@ -83,11 +83,13 @@ Made with [toroidal_progressive_uniform_square.py](toroidal_progressive_uniform_
 | 1024<br>1111 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1111.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1111_dft.png) | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_dft.png) |
 
 TODO:
-* toroidal progressiveness of image
+* toroidal progressiveness of images
+* make a comment at the top of each script about what it does
 ! see what fsot / bnot claim. refamiliarize with those papers and capabilities. unsure if should make paper or no
+! fsot may be faster since it scales better with more constraints.
 * want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed. Could try making it projective blue noise too for better convergence.
 
-Work notes:
+Practical Use notes:
 * 11 point in disk with right distribution and center taken. sorted by radius ascending to get the same benefits of the spiral
 * progressive density around a point: https://demofox.org/ProgressiveDots/
 * there is a way to make it run on the gpu apparently, so could be faster.
