@@ -62,10 +62,27 @@ Made with [progressive_image.py](progressive_image.py)
 | 65536 | ![](out/progressive_image_zebras_65536_8_7.png) | ![](out/image_zebras_65536.png) |
 
 
+## Toroidal Progressive Blue Noise
+
+| Count | Sequence | DFT | Set | DFT |
+| :--- | :--- | :--- | :--- | :--- |
+| 256<br>0001 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0001.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0001_dft.png) | ![](out/uniform_square_256.png) | ![](out/uniform_square_256_dft.png) |
+| 0010 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0010.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0010_dft.png) | | |
+| 0100 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0100.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0100_dft.png) | | |
+| 1000 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1000.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1000_dft.png) | | |
+| 512<br>0011 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0011.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0011_dft.png) | ![](out/uniform_square_512.png) | ![](out/uniform_square_512_dft.png) |
+| 0110 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0110.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0110_dft.png) | | |
+| 1100 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1100.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1100_dft.png) | | |
+| 1001 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1001.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1001_dft.png) | | |
+| 768<br>0111 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0111.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0111_dft.png) | ![](out/uniform_square_768.png) | ![](out/uniform_square_768_dft.png) |
+| 1110 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1110.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1110_dft.png) | | |
+| 1101 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1101.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1101_dft.png) | | |
+| 1011 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1011.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1011_dft.png) | | |
+| 1024<br>1111 | ![](out/toroidal_progressive_uniform_square_1024_4_4_1111.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_1111_dft.png) | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_dft.png) |
 
 TODO:
-* toroidal progressiveness of square, and of image. N groups. M lte N groups max at once.
-! see what fsot / bnot claim. refamiliarize with those papers and capabilities
+* toroidal progressiveness of image
+! see what fsot / bnot claim. refamiliarize with those papers and capabilities. unsure if should make paper or no
 * want to try toroidal progressive point set for taa. can try doing a % of the total tests stochastically instead of exhaustively, for speed. Could try making it projective blue noise too for better convergence.
 
 Work notes:
@@ -73,6 +90,7 @@ Work notes:
 * progressive density around a point: https://demofox.org/ProgressiveDots/
 * there is a way to make it run on the gpu apparently, so could be faster.
  * can alsollelize stuff on the cpu in python with a little effort, for progressive stff
+* toroidal progressiveness - like for sparse rendering, temporal filtered
 
 Blog notes:
 * go in readme.md order for showing how to do it and results

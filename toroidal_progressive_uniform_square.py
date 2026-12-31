@@ -26,6 +26,10 @@ if not 1 <= num_groups <= num_points or max_groups < 1:
     print("Need 1 <= num_groups <= num_points, and max_groups >= 1")
     sys.exit(1)
 
+if num_points % num_groups != 0:
+    print("num_points must be a multiple of num_groups")
+    sys.exit(1)
+
 points_per_group = num_points // num_groups
 
 target = sdot.Box([0, 0], [1, 1])
@@ -94,12 +98,16 @@ for iteration in range(max_iter + 1):
     if rms_move <= tol * np.sqrt(average_cost / num_points) or iteration == max_iter:
         break
 
-    for group_index in range(num_groups):
-        pb[group_index].source = sdot.SumOfDiracs(positions[:num_total[group_index]])
+    for group_index in range(num_opt_groups):
+        group_positions = []
+        for membership_index in range(num_groups):
+            if opt_groups[group_index][membership_index]:
+                group_positions.extend(positions[membership_index*points_per_group:(membership_index+1)*points_per_group])
+        pb[group_index].source = sdot.SumOfDiracs(group_positions)
 
 positions = np.asarray(positions) % 1.0
 
-print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/toroidal_progressive_uniform_square_{num_points}_{num_groups}\n")
+print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/toroidal_progressive_uniform_square_{num_points}_{num_groups}_{max_groups}\n")
 
 np.savetxt(f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}_{max_groups}.txt", positions, delimiter=", ", newline=",\n", fmt="%.9g")
 
@@ -108,6 +116,7 @@ for group_index in range(num_opt_groups):
     for membership_index in range(num_groups):
         if opt_groups[group_index][membership_index]:
             p.extend(positions[membership_index*points_per_group:(membership_index+1)*points_per_group])
+    p = np.array(p)
 
     membership_string = "".join(str(int(b)) for b in opt_groups[group_index])
 
