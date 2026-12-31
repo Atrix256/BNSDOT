@@ -101,10 +101,15 @@ positions = np.asarray(positions) % 1.0
 
 print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/toroidal_progressive_uniform_square_{num_points}_{num_groups}\n")
 
-np.savetxt(f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}.txt", positions, delimiter=", ", newline=",\n", fmt="%.9g")
+np.savetxt(f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}_{max_groups}.txt", positions, delimiter=", ", newline=",\n", fmt="%.9g")
 
-for group_index in range(num_groups):
-    p = positions[:num_total[group_index]]
+for group_index in range(num_opt_groups):
+    p = []
+    for membership_index in range(num_groups):
+        if opt_groups[group_index][membership_index]:
+            p.extend(positions[membership_index*points_per_group:(membership_index+1)*points_per_group])
+
+    membership_string = "".join(str(int(b)) for b in opt_groups[group_index])
 
     # Save the points as a PNG image, splatting a small gaussian at each one
     sigma = 0.7                        # blob size, in pixels
@@ -133,7 +138,7 @@ for group_index in range(num_groups):
         img[y0:y1, x0:x1] *= 1.0 - blob
 
     Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-        f"out/progressive_uniform_square_{num_points}_{num_groups}_{group_index}.png")
+        f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}_{max_groups}_{membership_string}.png")
 
     # DFT magnitude, computed from the points at integer frequencies
     if dft:
@@ -143,7 +148,7 @@ for group_index in range(num_groups):
         mag = np.abs(ey.T @ ex) / np.sqrt(len(p))          # white noise averages about 0.9
         mag[img_size // 2, img_size // 2] = 0              # hide the DC spike
         Image.fromarray(np.round(np.clip(mag / 2, 0, 1) * 255).astype(np.uint8)).save(
-            f"out/progressive_uniform_square_{num_points}_{num_groups}_{group_index}_dft.png")
+            f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}_{max_groups}_{membership_string}_dft.png")
 
     # Save a 2x2 tiled version of the image that is toroidally shifted so that the original image is centered
     tiled_img = np.tile(img, (2, 2))
@@ -157,4 +162,4 @@ for group_index in range(num_groups):
     tiled_img[:, int(img_size*1/2)] = 0.75
     tiled_img[:, int(img_size*3/2)] = 0.75
     #Image.fromarray(np.round(tiled_img * 255).astype(np.uint8)).save(
-    #    f"out/progressive_uniform_square_{num_points}_{num_groups}_{group_index}_tiled_border.png")
+    #    f"out/toroidal_progressive_uniform_square_{num_points}_{num_groups}_{max_groups}_{membership_string}_tiled_border.png")
