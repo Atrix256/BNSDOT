@@ -66,7 +66,7 @@ Made with [progressive_image.py](progressive_image.py)
 
 Made with [toroidal_progressive_uniform_square.py](toroidal_progressive_uniform_square.py)
 
-| Count | Sequence | DFT | Set | DFT |
+| Count & Mask | Sequence | DFT | Set | DFT |
 | :--- | :--- | :--- | :--- | :--- |
 | 256<br>0001 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0001.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0001_dft.png) | ![](out/uniform_square_256.png) | ![](out/uniform_square_256_dft.png) |
 | 0010 | ![](out/toroidal_progressive_uniform_square_1024_4_4_0010.png) | ![](out/toroidal_progressive_uniform_square_1024_4_4_0010_dft.png) | | |
