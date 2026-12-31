@@ -11,27 +11,52 @@ start_time = time.perf_counter()
 
 os.makedirs("out", exist_ok=True)
 
-if len(sys.argv) < 4:
-    print("Usage: python toroidal_progressive_uniform_square.py <num_points> <num_groups> <img_size> [seed] [dft]")
+if len(sys.argv) < 5:
+    print("Usage: python toroidal_progressive_uniform_square.py <num_points> <num_groups> <max_groups> <img_size> [seed] [dft]")
     sys.exit(1)
 
 num_points = int(sys.argv[1])
 num_groups = int(sys.argv[2])
-img_size = int(sys.argv[3])
-seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-dft = sys.argv[5].lower() == "true" if len(sys.argv) > 5 else False
+max_groups = int(sys.argv[3])
+img_size = int(sys.argv[4])
+seed = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+dft = sys.argv[6].lower() == "true" if len(sys.argv) > 6 else False
+
+if not 1 <= num_groups <= num_points or max_groups < 1:
+    print("Need 1 <= num_groups <= num_points, and max_groups >= 1")
+    sys.exit(1)
+
+points_per_group = num_points // num_groups
 
 target = sdot.Box([0, 0], [1, 1])
 tol = 2e-6       # stop when the RMS move is this fraction of sqrt(W2^2)
 max_iter = 200
 
+# Make unique list of optimization groups
+opt_groups = []
+for start_group in range(num_groups):
+    for group_count in range(max_groups):
+        membership = []
+        for group_index in range(num_groups):
+            if (group_index >= start_group and group_index <= start_group + group_count) or (group_index + num_groups >= start_group and group_index + num_groups <= start_group + group_count):
+                membership.append(True)
+            else:
+                membership.append(False)
+        opt_groups.append(tuple(membership))
+opt_groups = list(dict.fromkeys(opt_groups))
+num_opt_groups = len(opt_groups)
+
 positions = uniform_in_support(target, num_points, seed)
 num_total = []
 pb = []
 cfg = []
-for group_index in range(num_groups):
-    num_total.append(num_points * (group_index+1) // num_groups) # every point gets the same mass
-    pb.append(sdot.OtProblem(sdot.SumOfDiracs(positions[:num_total[group_index]]), target, periodicity=True))
+for group_index in range(num_opt_groups):
+    group_positions = []
+    for membership_index in range(num_groups):
+        if opt_groups[group_index][membership_index]:
+            group_positions.extend(positions[membership_index*points_per_group:(membership_index+1)*points_per_group])
+    num_total.append(len(group_positions)) # every point gets the same mass
+    pb.append(sdot.OtProblem(sdot.SumOfDiracs(group_positions), target, periodicity=True))
     cfg.append(sdot.Iterative(tol=1e-4 / num_total[group_index]))
 
 for iteration in range(max_iter + 1):
